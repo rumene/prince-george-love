@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Prince George 💗</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  padding:25px 15px;
+  background:linear-gradient(135deg,#ffe1ed,#fff5f9,#ffd6e7);
+  font-family:Arial,sans-serif;
+  color:#c45b8a;
+  text-align:center;
+}
+.card{
+  background:white;
+  max-width:420px;
+  margin:50px auto;
+  padding:30px 24px;
+  border-radius:25px;
+  box-shadow:0 10px 30px #e9b2ca80;
+  animation:show .6s ease;
+}
+h1{color:#df6c9d;font-size:29px}
+h2{color:#df6c9d}
+p{line-height:1.8;font-size:14px}
+.emoji{font-size:55px;margin:15px}
+button{
+  display:block;
+  width:100%;
+  padding:15px;
+  margin-top:15px;
+  border:0;
+  border-radius:30px;
+  background:linear-gradient(135deg,#ffa8cb,#eb73a8);
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+  cursor:pointer;
+}
+input{
+  width:100%;
+  padding:15px;
+  border:2px solid #ffd3e4;
+  border-radius:25px;
+  text-align:center;
+  margin-top:15px;
+}
+.hidden{display:none!important}
+.message{text-align:left;line-height:2}
+.signature{font-style:italic;color:#df78a5}
+#answer{
+  background:#fff0f6;
+  padding:15px;
+  border-radius:20px;
+  margin-top:20px;
+}
+.heart{
+  position:fixed;
+  bottom:-30px;
+  pointer-events:none;
+  animation:float 6s linear forwards;
+}
+@keyframes float{
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+@keyframes show{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+footer{font-size:11px;color:#d18aa9}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<section class="card" id="passwordPage">
+<div class="emoji">🔐🎀</div>
+<h1>Secret Mail</h1>
+<p>A special message for Prince George 💗</p>
+<input id="passwordInput" type="password" placeholder="Enter password">
+<button onclick="unlock()">UNLOCK MY EMAIL 💌</button>
+<p id="error" style="color:#e45c88"></p>
+</section>
+
+<!-- EMAIL -->
+<section class="card hidden" id="emailPage">
+<div class="emoji">💌</div>
+<p>♡ 1 NEW MESSAGE ♡</p>
+<h1>You have mail!</h1>
+<p>To: Prince George 💗</p>
+<hr>
+<h3>Someone special sent you a letter...</h3>
+<p>A little surprise is waiting for you. Are you ready? 🥺</p>
+<button onclick="showPage('letterPage')">OPEN MY EMAIL 💗</button>
+<p>sent with love ♡</p>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="card hidden" id="letterPage">
+<div class="emoji">🎀</div>
+<p>A SPECIAL LETTER FOR YOU</p>
+<h1>Dear Prince George,</h1>
+<div class="emoji">💗</div>
+<p class="message">
+Hiiii Prince George! 🥺💕
+<br><br>
+I have something to tell you...
+<br><br>
+You are one of the sweetest people in my life. I hope you know how special you are to me.
+<br><br>
+Every little moment with you means more than words can explain. You make ordinary days feel extra special. 🌷
+<br><br>
+Please remember to smile, take care of yourself, and never forget that someone is always wishing you happiness.
+<br><br>
+I LIKE YOU SO MUCHHH! 💗
+</p>
+<h2>With lots of love,</h2>
+<p class="signature">Your secret admirer 🎀</p>
+<button onclick="showPage('questionPage')">ONE MORE THING... 🥺</button>
+</section>
+
+<!-- QUESTION -->
+<section class="card hidden" id="questionPage">
+<div class="emoji">🥺💗</div>
+<h1>One more thing...</h1>
+<h2>Prince George,</h2>
+<p>Do you love me too? 👉🏻👈🏻</p>
+<button onclick="celebrate()">YESSS! 💗</button>
+<button onclick="celebrate()">OF COURSE! 🎀</button>
+<div id="answer" class="hidden">
+<div class="emoji">😭💕</div>
+<h1>AAAAA!!</h1>
+<p>I LOVE YOU TOO!</p>
+<p>You just made my day! 💗</p>
+<div class="emoji">💐🎀💖</div>
+</div>
+</section>
+
+<footer>made with love, just for Prince George ♡</footer>
+
+<script>
+const PASSWORD="iloveyou123";
+
+function showPage(id){
+  document.querySelectorAll(".card").forEach(card=>{
+    card.classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function unlock(){
+  const entered=document.getElementById("passwordInput").value;
+  if(entered===PASSWORD){
+    showPage("emailPage");
+  }else{
+    document.getElementById("error").textContent="Wrong password! Try again 💗";
+  }
+}
+
+document.getElementById("passwordInput").addEventListener("keydown",function(e){
+  if(e.key==="Enter")unlock();
+});
+
+function celebrate(){
+  document.getElementById("answer").classList.remove("hidden");
+  document.querySelectorAll("#questionPage button").forEach(button=>{
+    button.classList.add("hidden");
+  });
+  for(let i=0;i<30;i++){
+    setTimeout(createHeart,i*100);
+  }
+}
+
+function createHeart(){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.textContent=["💗","💕","💖","🎀","🌷","♡"][Math.floor(Math.random()*6)];
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(15+Math.random()*20)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+
+setInterval(createHeart,700);
+</script>
+
+</body>
+</html>
